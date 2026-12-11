@@ -1,0 +1,28 @@
+@inventory = http://127.0.0.1:8081
+@orders = http://127.0.0.1:8080
+@sku = demo-sku
+@orderId = study-001
+
+### 1. 查看当前库存
+GET {{inventory}}/inventory/stock/{{sku}}
+
+### 2. 下单，预占 1 件
+PUT {{orders}}/orders/{{orderId}}
+Content-Type: application/json
+
+{"sku":"{{sku}}","quantity":1}
+
+### 3. 用同一个订单号重试
+PUT {{orders}}/orders/{{orderId}}
+Content-Type: application/json
+
+{"sku":"{{sku}}","quantity":1}
+
+### 4. 查看预占后的库存
+GET {{inventory}}/inventory/stock/{{sku}}
+
+### 5. 取消订单，释放预占
+POST {{orders}}/orders/{{orderId}}/cancel
+
+### 6. 查看库存是否回补
+GET {{inventory}}/inventory/stock/{{sku}}

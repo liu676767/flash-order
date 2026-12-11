@@ -1,0 +1,24 @@
+{
+  "timestamp": "2026-12-02T11:38:01.7950454+08:00",
+  "sku": "bench-final-20261202033752",
+  "threads": 40,
+  "loopsPerThread": 25,
+  "rampUpSeconds": 1,
+  "requests": 1000,
+  "reserved": 100,
+  "soldOut": 900,
+  "failedSamples": 0,
+  "clientTimeouts": 0,
+  "clientTimeoutPercent": 0.0,
+  "elapsedSeconds": 3.188,
+  "requestsPerSecond": 313.68,
+  "p95Milliseconds": 114,
+  "stockAfter": {
+    "sku": "bench-final-20261202033752",
+    "total": 100,
+    "available": 0,
+    "reserved": 100,
+    "sold": 0
+  },
+  "consistent": true
+}
